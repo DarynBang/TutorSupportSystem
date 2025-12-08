@@ -31,10 +31,6 @@ class EnrollmentService:
         if offering.status != "Approved":
             return None
 
-        # cap = offering.capacity
-        # if cap is not None and len(offering.enrolled_students or []) >= cap:
-        #     return None
-
         tutor_id = offering.tutor_id
 
         # Enroll in enrollment repo (keeps separate record)
@@ -60,3 +56,15 @@ class EnrollmentService:
         rows = self.enrollment_repo.get_for_student(student_id)
         logger.info(rows)
         return [r.__dict__ for r in rows]
+
+    def set_enrollments_completed(self, class_id: str):
+        all_enroll = self.enrollment_repo._load()
+        updated = []
+
+        for rec in all_enroll:
+            if rec.get("class_id") == class_id:
+                rec["enrollment_status"] = "Completed"
+            updated.append(rec)
+
+        self.enrollment_repo._save(updated)
+        return True

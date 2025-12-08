@@ -51,24 +51,27 @@ export default function TutorDashboard() {
 
       {/* Quick stats */}
       <div className="dashboard-summary" style={{ padding: "1rem" }}>
-        <h3>Quick Stats</h3>
-        <div className="stats-grid" style={{ display: "flex", gap: "1rem" }}>
-          <div className="stat-card" style={{ padding: "1.5rem", border: "1px solid #ccc" }}>
-            <h4>Upcoming Classes</h4>
-            <p>{summary?.quick_stats?.upcoming_classes || 0}</p>
+        <h3 style={sectionHeader}>Quick Stats</h3>
+          <div className="stats-grid" style={statsGrid}>
+            {/* Card 1: Upcoming Classes */}
+            <div className="stat-card" style={statCard}>
+              <h4 style={statHeader}>Upcoming Classes</h4>
+              <p style={statValue}>{summary?.quick_stats?.upcoming_classes || 0}</p>
+            </div>
+            {/* Card 2: Pending Reports */}
+            <div className="stat-card" style={statCard}>
+              <h4 style={statHeader}>Pending Reports</h4>
+              <p style={statValue}>{summary?.quick_stats?.pending_reports || 0}</p>
+            </div>
+            {/* Card 3: Total Active Students */}
+            <div className="stat-card" style={statCard}>
+              <h4 style={statHeader}>Total Active Students</h4>
+              <p style={statValue}>{summary?.quick_stats?.total_students || 0}</p>
+            </div>
           </div>
-          <div className="stat-card" style={{ padding: "1.5rem", border: "1px solid #ccc" }}>
-            <h4>Pending Reports</h4>
-            <p>{summary?.quick_stats?.pending_reports || 0}</p>
-          </div>
-          <div className="stat-card" style={{ padding: "1.5rem", border: "1px solid #ccc" }}>
-            <h4>Total Active Students</h4>
-            <p>{summary?.quick_stats?.total_students || 0}</p>
-          </div>
-        </div>
 
         {/* Upcoming Classes List */}
-        <h3 style={{ marginTop: "20px" }}>Upcoming Classes</h3>
+        <h3 style={{ ...sectionHeader, marginTop: "20px" }}>Upcoming Classes</h3>
 
         {summary?.upcoming_classes_detail?.length > 0 ? (
           <table
@@ -82,15 +85,21 @@ export default function TutorDashboard() {
           >
             <thead>
               <tr style={{ backgroundColor: "#f4f4f4" }}>
-                <th style={{ padding: "10px", textAlign: "left" }}>Subject</th>
-                <th style={{ padding: "10px", textAlign: "left" }}>Timeslot</th>
-                <th style={{ padding: "10px", textAlign: "left" }}>Delivery</th>
-                <th style={{ padding: "10px", textAlign: "left" }}>Room / Link</th>
+                <th style={thStyle}>Subject</th>
+              <th style={thStyle}>Timeslot</th>
+              <th style={thStyle}>Delivery</th>
+              <th style={thStyle}>Room / Link</th>
               </tr>
             </thead>
 
             <tbody>
-              {summary.upcoming_classes_detail.map((cls) => {
+              {summary.upcoming_classes_detail.sort((a, b) => {
+                // Parse the start time strings into Date objects
+                const timeA = new Date(a.timeslot.start);
+                const timeB = new Date(b.timeslot.start);
+                // Return a negative value if A should come before B (earlier time)
+                return timeA - timeB;
+              }).map((cls) => {
                 const start = new Date(cls.timeslot.start);
                 const end = new Date(cls.timeslot.end);
 
@@ -111,32 +120,30 @@ export default function TutorDashboard() {
                 });
 
                 return (
-                  <tr
-                    key={cls.id}
-                    style={{
-                      backgroundColor: "#fff",
-                      boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
-                    }}
-                  >
-                    <td style={{ padding: "12px" }}>{cls.subject}</td>
+            <tr
+              key={cls.id}
+                    >
+                      <td style={tdStyle}>{cls.subject}</td>
 
-                    <td style={{ padding: "12px" }}>
-                      {formattedDate} — {formattedStart} to {formattedEnd}
-                    </td>
+                      <td style={tdStyle}>
+                        {formattedDate} — {formattedStart} to {formattedEnd}
+                      </td>
 
-                    <td style={{ padding: "12px", textTransform: "capitalize" }}>
-                      {cls.delivery_mode}
-                    </td>
+                      <td style={{ ...tdStyle, textTransform: "capitalize" }}>
+                        {cls.delivery_mode}
+                      </td>
 
-                    <td style={{ padding: "12px" }}>
-                      {cls.delivery_mode === "offline" ? (
-                        cls.room || ""
-                      ) : (
-                        cls.meeting_link || ""
-                      )}
-                    </td>
-                  </tr>
-                );
+                      <td style={tdStyle}>
+                        {cls.delivery_mode === "offline" ? (
+                          cls.room || ""
+                        ) : (
+                          <a href={cls.meeting_link} style={{ color: '#4285F4', textDecoration: 'none' }}>
+                            {cls.meeting_link ? "Join Link" : ""}
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+                  );
               })}
             </tbody>
           </table>
@@ -148,33 +155,37 @@ export default function TutorDashboard() {
   );
 }
 
-
 const btnPrimary = {
   padding: "8px 12px",
-  background: "#28a745",
+  background: "#4285F4", // Vibrant Blue
   color: "white",
   border: "none",
+  borderRadius: "4px", // Subtle rounding
+  boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Slight shadow for depth
   cursor: "pointer",
   marginRight: "10px",
 };
 
 const btnSecondary = {
   padding: "8px 12px",
-  background: "#6c757d",
-  color: "white",
-  border: "none",
+  background: "white",
+  color: "#4285F4", // Blue text
+  border: "1px solid #4285F4", // Blue border
+  borderRadius: "4px",
   cursor: "pointer",
 };
 
 const thStyle = {
   padding: "10px",
-  borderBottom: "2px solid #ddd",
+  background: "#f0f8ff", // Very light blue background
+  color: "#1976D2", // Darker blue text for contrast
+  borderBottom: "2px solid #1976D2", // Solid blue line
   textAlign: "left",
 };
 
 const tdStyle = {
   padding: "10px",
-  borderBottom: "1px solid #eee",
+  borderBottom: "1px solid #e3f2fd", // Very light blue separator
 };
 
 function formatTime(iso) {
@@ -186,3 +197,38 @@ function formatTime(iso) {
     minute: "2-digit",
   });
 }
+
+const sectionHeader = {
+  color: "#1976D2", // Consistent Darker Blue
+  marginBottom: "15px",
+  fontSize: "1.5em",
+};
+
+const statsGrid = {
+  display: "flex",
+  gap: "1rem",
+  justifyContent: "space-between",
+};
+
+const statCard = {
+  flex: 1, // Makes cards take equal width
+  padding: "1.5rem",
+  borderRadius: "8px",
+  backgroundColor: "#f0f8ff", // Light blue background
+  border: "1px solid #e3f2fd", // Light blue border
+  boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05)", // Subtle shadow
+  textAlign: "center",
+};
+
+const statHeader = {
+  fontSize: "0.9em",
+  color: "#6c757d", // Muted text for the label
+  marginBottom: "5px",
+};
+
+const statValue = {
+  fontSize: "2.5em",
+  fontWeight: "bold",
+  color: "#4285F4", // Vibrant Blue for the value
+  margin: "0",
+};

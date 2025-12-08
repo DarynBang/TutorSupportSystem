@@ -38,10 +38,14 @@ export default function BaseProfilePage() {
               <span style={styles.value}>{user.id}</span>
             </div>
           </div>
-
-          <button style={styles.button} onClick={() => alert("Not implemented yet")}>
-            Change Password
-          </button>
+            <div style={buttonRow}>
+              <button style={styles.button} onClick={() => alert("Not implemented yet")}>
+                Change Password
+              </button>
+              <button style={styles.button} onClick={() => alert("Not implemented yet")}>
+                Edit Profile (Unimplemented)
+              </button>
+            </div>
         </div>
       </div>
   );
@@ -86,4 +90,10 @@ const styles = {
     fontWeight: "bold",
     cursor: "pointer",
   },
+};
+
+const buttonRow = {
+  display: 'flex',
+  gap: '8px',
+  width: '100%',
 };

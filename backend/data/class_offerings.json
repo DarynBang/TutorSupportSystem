@@ -10,9 +10,8 @@
             "start": "2025-12-01T09:00",
             "end": "2025-12-01T11:00"
         },
-        "status": "Approved",
+        "status": "Completed",
         "enrolled_students": [
-            "stu-2252001",
             "stu-2252002"
         ],
         "progress_notes": {
@@ -66,7 +65,7 @@
             "start": "2025-11-24T09:30",
             "end": "2025-11-24T11:00"
         },
-        "status": "Approved",
+        "status": "Completed",
         "enrolled_students": [
             "stu-2252001",
             "stu-2352003"
@@ -84,7 +83,7 @@
             "start": "2025-11-27T14:00",
             "end": "2025-11-27T16:00"
         },
-        "status": "Approved",
+        "status": "Completed",
         "enrolled_students": [
             "stu-2252001",
             "stu-2352004",
@@ -100,13 +99,14 @@
         "meeting_link": null,
         "room": "B1-302",
         "timeslot": {
-            "start": "2025-11-30T08:00",
-            "end": "2025-11-30T10:00"
+            "start": "2025-12-10T08:00",
+            "end": "2025-12-10T10:00"
         },
         "status": "Approved",
         "enrolled_students": [
             "stu-2252002",
-            "stu-2352004"
+            "stu-2352004",
+            "stu-2252001"
         ],
         "progress_notes": {
             "2025-11-28 16:21": "Students did well today."
@@ -120,13 +120,16 @@
         "meeting_link": null,
         "room": "C4-402",
         "timeslot": {
-            "start": "2025-12-04T08:00",
-            "end": "2025-12-04T10:00"
+            "start": "2025-12-09T08:00",
+            "end": "2025-12-09T10:00"
         },
         "status": "Approved",
-        "enrolled_students": [],
+        "enrolled_students": [
+            "stu-2252001"
+        ],
         "progress_notes": {
-            "2025-11-28 16:24": "Student did well."
+            "2025-11-28 16:24": "Student did well.",
+            "2025-11-30 15:03": "We completed Chapter 4 today, and assigned a few homeworks."
         }
     },
     {
@@ -137,8 +140,8 @@
         "meeting_link": null,
         "room": "C4-402",
         "timeslot": {
-            "start": "2025-12-06T14:00",
-            "end": "2025-12-06T15:50"
+            "start": "2025-12-14T14:00",
+            "end": "2025-12-14T15:50"
         },
         "status": "Approved",
         "enrolled_students": [
@@ -155,8 +158,8 @@
         "meeting_link": null,
         "room": "B4-303",
         "timeslot": {
-            "start": "2025-12-10T10:00",
-            "end": "2025-12-12T11:50"
+            "start": "2025-12-12T11:00",
+            "end": "2025-12-12T13:50"
         },
         "status": "Approved",
         "enrolled_students": [],
@@ -170,8 +173,8 @@
         "meeting_link": null,
         "room": "C4-402",
         "timeslot": {
-            "start": "2025-12-01T10:00",
-            "end": "2025-12-01T11:26"
+            "start": "2025-12-15T10:00",
+            "end": "2025-12-15T11:26"
         },
         "status": "Approved",
         "enrolled_students": [],
@@ -185,8 +188,23 @@
         "meeting_link": null,
         "room": null,
         "timeslot": {
-            "start": "2025-12-05T08:00",
-            "end": "2025-12-05T10:30"
+            "start": "2025-12-12T08:00",
+            "end": "2025-12-12T10:30"
+        },
+        "status": "Pending",
+        "enrolled_students": [],
+        "progress_notes": null
+    },
+    {
+        "id": "cls-012",
+        "subject": "Software Engineering",
+        "tutor_id": "tut-001",
+        "delivery_mode": "offline",
+        "meeting_link": null,
+        "room": null,
+        "timeslot": {
+            "start": "2025-12-13T10:00",
+            "end": "2025-12-13T12:50"
         },
         "status": "Pending",
         "enrolled_students": [],

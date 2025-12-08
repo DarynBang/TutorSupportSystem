@@ -4,7 +4,7 @@
         "class_id": "cls-001",
         "tutor_id": "tut-001",
         "type": "student_evaluation",
-        "content": "He did well",
+        "content": "The teacher explained the difficult concepts very well.",
         "date": "2025-11-28",
         "student_id": "stu-2252001"
     },
@@ -43,5 +43,14 @@
         "content": "Good teacher",
         "date": "2025-11-28",
         "student_id": "stu-2352003"
+    },
+    {
+        "report_id": "5eef5909-717f-44b1-b9cb-2cef822ef2c7",
+        "class_id": "cls-006",
+        "tutor_id": "tut-001",
+        "type": "student_evaluation",
+        "content": "The teacher did well",
+        "date": "2025-11-30",
+        "student_id": "stu-2252001"
     }
 ]

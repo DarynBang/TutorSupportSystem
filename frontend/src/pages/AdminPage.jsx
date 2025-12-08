@@ -99,32 +99,37 @@ export default function AdminPage() {
         </h1>
       </div>
 
-      ---
-
       {/* ====================== SYSTEM STATUS SECTION ====================== */}
       <section className="mb-10 p-6 border rounded-lg shadow-sm bg-gray-50">
         <h2 className="text-2xl font-bold mb-4 text-gray-800">⚙️ System Integrations</h2>
 
-        <ul className="space-y-3 mb-6 text-lg">
-          <li className="flex justify-between items-center">
-            <span className="font-medium">HCMUT_SSO :</span>
-            <span className="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full">
-              Not Integrated
-            </span>
-          </li>
-          <li className="flex justify-between items-center">
-            <span className="font-medium">HCMUT_DATACORE :</span>
-            <span className="text-yellow-600 font-bold bg-yellow-100 px-3 py-1 rounded-full">
-              Mock
-            </span>
-          </li>
-          <li className="flex justify-between items-center">
-            <span className="font-medium">HCMUT_LIBRARY :</span>
-            <span className="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full">
-              Not Integrated
-            </span>
-          </li>
-        </ul>
+        {/* System Status List (Adjusted) */}
+        <div style={statusCard}>
+          <h3 style={statusHeader}>External System Connectivity</h3>
+          <ul style={statusList}>
+            {/* Item 1: HCMUT_SSO */}
+            <li style={statusListItem}>
+              <span style={statusLabel}>HCMUT_SSO</span>
+              <span style={statusBadge(false)}>
+                Not Integrated
+              </span>
+            </li>
+            {/* Item 2: HCMUT_DATACORE */}
+            <li style={statusListItem}>
+              <span style={statusLabel}>HCMUT_DATACORE</span>
+              <span style={statusBadge('mock')}>
+                Mock
+              </span>
+            </li>
+            {/* Item 3: HCMUT_LIBRARY */}
+            <li style={statusListItem}>
+              <span style={statusLabel}>HCMUT_LIBRARY</span>
+              <span style={statusBadge(false)}>
+                Not Integrated
+              </span>
+            </li>
+          </ul>
+        </div>
 
         <button
           style={btnSecondary} // Applied custom style
@@ -133,8 +138,6 @@ export default function AdminPage() {
           Manage System Roles & Access
         </button>
       </section>
-
-      ---
 
       {/* ====================== ROOM MANAGEMENT ====================== */}
       <section className="mb-12 p-6 border rounded-lg shadow-sm">
@@ -243,28 +246,103 @@ export default function AdminPage() {
 
 const btnPrimary = {
   padding: "8px 12px",
-  background: "#28a745",
+  background: "#4285F4", // Vibrant Blue
   color: "white",
   border: "none",
+  borderRadius: "4px", // Subtle rounding
+  boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Slight shadow for depth
   cursor: "pointer",
   marginRight: "10px",
 };
 
 const btnSecondary = {
   padding: "8px 12px",
-  background: "#6c757d",
-  color: "white",
-  border: "none",
+  background: "white",
+  color: "#4285F4", // Blue text
+  border: "1px solid #4285F4", // Blue border
+  borderRadius: "4px",
   cursor: "pointer",
 };
 
 const thStyle = {
   padding: "10px",
-  borderBottom: "2px solid #ddd",
+  background: "#f0f8ff", // Very light blue background
+  color: "#1976D2", // Darker blue text for contrast
+  borderBottom: "2px solid #1976D2", // Solid blue line
   textAlign: "left",
 };
 
 const tdStyle = {
   padding: "10px",
-  borderBottom: "1px solid #eee",
+  borderBottom: "1px solid #e3f2fd", // Very light blue separator
+};
+
+const statusCard = {
+  padding: '20px',
+  border: '1px solid #e9ecef',
+  borderRadius: '10px',
+  backgroundColor: '#fff',
+  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+  maxWidth: '500px', // Prevents it from stretching too wide
+  margin: '20px auto', // Centers the card
+};
+
+const statusHeader = {
+  fontSize: '1.25rem',
+  fontWeight: '600',
+  color: '#007bff', // Primary Blue
+  marginBottom: '15px',
+  borderBottom: '2px solid #eef4ff',
+  paddingBottom: '10px',
+};
+
+const statusList = {
+  listStyle: 'none',
+  padding: '0',
+  margin: '0',
+};
+
+const statusListItem = {
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  padding: '12px 0',
+  borderBottom: '1px solid #f8f9fa', // Very light separator
+};
+
+const statusLabel = {
+  fontWeight: '500',
+  fontSize: '1rem',
+  color: '#343a40',
+};
+
+// Functional style to generate badges based on status (e.g., true for integrated)
+const statusBadge = (isIntegrated) => {
+  let color, background;
+
+  if (isIntegrated === true) {
+    // Green for Active/Integrated
+    color = '#155724';
+    background = '#d4edda';
+  } else if (isIntegrated === 'mock') {
+    // Blue for Mock/Development status
+    color = '#004085';
+    background = '#cce5ff';
+  } else {
+    // Red/Orange for Not Integrated/Error
+    color = '#721c24';
+    background = '#f8d7da';
+  }
+
+  return {
+    color: color,
+    backgroundColor: background,
+    padding: '6px 12px',
+    borderRadius: '20px',
+    fontWeight: 'bold',
+    fontSize: '0.8rem',
+    textTransform: 'uppercase',
+    minWidth: '120px',
+    textAlign: 'center',
+  };
 };

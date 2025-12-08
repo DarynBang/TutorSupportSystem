@@ -24,7 +24,7 @@ export default function Navbar() {
     Coordinator: [
       { name: "Dashboard", path: `/coordinators/${userId}/dashboard` },
       { name: "Manage Classes", path: `/coordinators/${userId}/manage-classes` },
-      { name: "Reports", path: `/coordinators/${userId}/reports` },
+//       { name: "Reports", path: `/coordinators/${userId}/reports` },
     ],
   };
 

@@ -9,6 +9,7 @@ export default function DeptChairPage() {
   const [progressNotes, setProgressNotes] = useState([]);
   const [studentEvals, setStudentEvals] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedClassId, setSelectedClassId] = useState('All');
 
   // Automatically fetch on mount
   useEffect(() => {
@@ -45,9 +46,7 @@ export default function DeptChairPage() {
 
   if (loading) return <p>Loading dashboard...</p>;
 
-  // ------------------------------------------------------------------
   // Group Progress Notes by CLASS then SUBJECT
-  // ------------------------------------------------------------------
   function groupProgressNotes() {
     const groups = {};
 
@@ -61,7 +60,37 @@ export default function DeptChairPage() {
     return groups;
   }
 
-  const groupedProgress = groupProgressNotes();
+  function groupProgressNotes(notesToGroup) { // <-- takes notes as argument
+    const groups = {};
+
+    notesToGroup.forEach(note => { // <-- uses argument
+      const classId = note.class_id;
+
+      if (!groups[classId]) groups[classId] = [];
+      groups[classId].push(note);
+    });
+
+    return groups;
+  }
+
+  // 1. Filtered Progress Notes based on selectedClassId
+  const filteredProgress = selectedClassId === 'All'
+    ? progressNotes
+    : progressNotes.filter(note => note.class_id === selectedClassId);
+
+  const groupedProgress = groupProgressNotes(filteredProgress);
+
+  // 2. Filtered Student Evaluations based on selectedClassId
+  const filteredEvals = selectedClassId === 'All'
+    ? studentEvals
+    : studentEvals.filter(evalItem => evalItem.class_id === selectedClassId);
+
+  const allClassIds = new Set([
+    ...progressNotes.map(n => n.class_id),
+    ...studentEvals.map(e => e.class_id)
+  ]);
+
+  const classOptions = ['All', ...Array.from(allClassIds).sort()];
 
   return (
     <div>
@@ -78,9 +107,9 @@ export default function DeptChairPage() {
       <hr />
 
       {/* System Buttons */}
-<div style={{ marginBottom: "30px", padding: '15px', backgroundColor: '#f8f9fa', borderRadius: '8px', border: '1px solid #e9ecef' }}>
-  <h3 style={{ fontSize: '1.1rem', marginBottom: '15px', color: '#495057' }}>Administrative Tools</h3>
-  <div style={{ display: 'flex', gap: '15px' }}>
+    <div style={{ marginBottom: "30px", padding: '15px', backgroundColor: '#f8f9fa', borderRadius: '8px', border: '1px solid #e9ecef' }}>
+      <h3 style={{ fontSize: '1.1rem', marginBottom: '15px', color: '#495057' }}>Administrative Tools</h3>
+      <div style={{ display: 'flex', gap: '15px' }}>
       <button
           disabled
           style={{
@@ -115,6 +144,33 @@ export default function DeptChairPage() {
   </div>
 </div>
 
+<div style={{ marginBottom: "30px", padding: '15px', backgroundColor: '#eef4ff', borderRadius: '8px', border: '1px solid #cce5ff', display: 'flex', alignItems: 'center', gap: '15px' }}>
+    <label htmlFor="class-filter" style={{ fontWeight: '600', color: '#007bff' }}>Filter by Class ID:</label>
+    <select
+        id="class-filter"
+        value={selectedClassId}
+        onChange={(e) => setSelectedClassId(e.target.value)}
+        style={{
+            padding: '10px 15px',
+            borderRadius: '5px',
+            border: '1px solid #007bff',
+            backgroundColor: '#fff',
+            color: '#343a40',
+            fontWeight: '500',
+            minWidth: '200px',
+            cursor: 'pointer'
+        }}
+    >
+        {classOptions.map(id => (
+            <option key={id} value={id}>
+                {id === 'All' ? 'All Classes' : id}
+            </option>
+        ))}
+    </select>
+    <p style={{ margin: 0, color: '#6c757d', fontSize: '0.9em' }}>
+        Showing data for: <strong>{selectedClassId === 'All' ? 'All Classes' : selectedClassId}</strong>
+    </p>
+</div>
 <hr style={{ border: 'none', borderTop: '1px solid #e9ecef', marginBottom: '30px' }} />
 
 {/* ----------------- TUTOR PROGRESS NOTES ----------------- */}
@@ -181,17 +237,17 @@ export default function DeptChairPage() {
 <section>
     <h2 style={{ fontSize: '1.6rem', fontWeight: '700', color: '#343a40', marginBottom: '20px' }}>⭐ Student Class Evaluations</h2>
 
-    {studentEvals.length === 0 && (
+    {filteredEvals.length === 0 && (
         <p style={{ padding: '15px', backgroundColor: '#fff', border: '1px solid #dee2e6', borderRadius: '6px' }}>No student evaluations available.</p>
     )}
 
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '20px' }}>
-        {studentEvals.map((evalItem, index) => (
+        {filteredEvals.map((evalItem, index) => (
           <div
             key={index}
             style={{
               padding: "20px",
-              marginBottom: "0", /* Removed bottom margin since grid handles spacing */
+              marginBottom: "0",
               border: "1px solid #dee2e6",
               borderRadius: "8px",
               boxShadow: '0 1px 4px rgba(0,0,0,0.05)',
