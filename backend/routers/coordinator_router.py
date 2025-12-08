@@ -70,3 +70,15 @@ def get_rooms():
         return coord_service.get_rooms()
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.patch("/classes/{class_id}/complete")
+def complete_class(class_id: str):
+    try:
+        updated = coord_service.complete_class(class_id)
+        return {
+            "message": "Class marked as completed successfully.",
+            "class": updated
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))

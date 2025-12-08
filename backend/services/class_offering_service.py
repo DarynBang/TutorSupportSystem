@@ -48,6 +48,16 @@ class ClassOfferingService:
         self.repo.save(offering)
         return offering
 
+    # Coordinator sets Class status to "Completed"
+    def set_status(self, class_id: str, new_status: str):
+        offering = self.repo.get(class_id)
+        if not offering:
+            raise ValueError(f"Class {class_id} not found")
+
+        offering.status = new_status
+        self.repo.save(offering)
+        return offering
+
 
     def reject_offering(self, class_id: str, reason: str):
         offering = self.repo.get(class_id)

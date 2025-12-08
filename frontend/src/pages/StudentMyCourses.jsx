@@ -148,7 +148,13 @@ async function handleEvaluate(classObj) {
               </thead>
 
               <tbody>
-                {courses.map((cls) => {
+                {courses.sort((a, b) => {
+                // Parse the start time strings into Date objects
+                const timeA = new Date(a.timeslot.start);
+                const timeB = new Date(b.timeslot.start);
+                // Return a negative value if A should come before B (earlier time)
+                return timeA - timeB;
+              }).map((cls) => {
                   const isOnline = cls.delivery_mode === "online";
 
                   return (
@@ -309,14 +315,17 @@ const actionBtnStyle = {
 
 const thStyle = {
   padding: "10px",
-  borderBottom: "2px solid #ddd",
+  background: "#f0f8ff", // Very light blue background
+  color: "#1976D2", // Darker blue text for contrast
+  borderBottom: "2px solid #1976D2", // Solid blue line
   textAlign: "left",
 };
 
 const tdStyle = {
   padding: "10px",
-  borderBottom: "1px solid #eee",
+  borderBottom: "1px solid #e3f2fd", // Very light blue separator
 };
+
 
 function formatTime(iso) {
   const date = new Date(iso);

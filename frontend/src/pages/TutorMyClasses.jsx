@@ -132,7 +132,13 @@ export default function TutorMyClasses() {
           </thead>
 
           <tbody>
-            {classes.map((cls) => {
+            {classes.sort((a, b) => {
+                // Parse the start time strings into Date objects
+                const timeA = new Date(a.timeslot.start);
+                const timeB = new Date(b.timeslot.start);
+                // Return a negative value if A should come before B (earlier time)
+                return timeA - timeB;
+              }).map((cls) => {
               const isOnline = cls.delivery_mode === "online";
               const isExpanded = expanded[cls.id] === true;
 
@@ -433,30 +439,35 @@ const modalBox = {
 
 const btnPrimary = {
   padding: "8px 12px",
-  background: "#28a745",
+  background: "#4285F4", // Vibrant Blue
   color: "white",
   border: "none",
+  borderRadius: "4px", // Subtle rounding
+  boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)", // Slight shadow for depth
   cursor: "pointer",
   marginRight: "10px",
 };
 
 const btnSecondary = {
   padding: "8px 12px",
-  background: "#6c757d",
-  color: "white",
-  border: "none",
+  background: "white",
+  color: "#4285F4", // Blue text
+  border: "1px solid #4285F4", // Blue border
+  borderRadius: "4px",
   cursor: "pointer",
 };
 
 const thStyle = {
   padding: "10px",
-  borderBottom: "2px solid #ddd",
+  background: "#f0f8ff", // Very light blue background
+  color: "#1976D2", // Darker blue text for contrast
+  borderBottom: "2px solid #1976D2", // Solid blue line
   textAlign: "left",
 };
 
 const tdStyle = {
   padding: "10px",
-  borderBottom: "1px solid #eee",
+  borderBottom: "1px solid #e3f2fd", // Very light blue separator
 };
 
 function formatTime(iso) {

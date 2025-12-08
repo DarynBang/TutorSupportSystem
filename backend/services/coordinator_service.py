@@ -2,16 +2,19 @@ from typing import Optional, List
 from services.class_offering_service import ClassOfferingService
 from repositories.user_repository import UserRepository
 from repositories.rooms_repository import RoomRepository
+from services.enrollment_service import EnrollmentService
 
 
 class CoordinatorService:
     def __init__(self,
                  offering_service: Optional[ClassOfferingService] = None,
                  user_repo: Optional[UserRepository] = None,
-                 room_repo: Optional[RoomRepository] = None):
+                 room_repo: Optional[RoomRepository] = None,
+                 enrollment_service: Optional[EnrollmentService] = None):
         self.offering_service = offering_service or ClassOfferingService()
         self.user_repo = user_repo or UserRepository()
         self.room_repo = room_repo or RoomRepository()
+        self.enrollment_service = enrollment_service or EnrollmentService()
 
 
     # Approve class offering (assigns room if offline)
@@ -177,6 +180,26 @@ class CoordinatorService:
 
     def get_rooms(self):
         return self.room_repo.list_rooms()
+
+    def complete_class(self, class_id: str):
+        # Load offering
+        offering = self.offering_service.get_by_id(class_id)
+        if not offering:
+            raise ValueError("Class offering not found.")
+
+        # Allowed transition check
+        if offering.status not in ["Approved"]:
+            raise ValueError(
+                f"Cannot complete class with status '{offering.status}'. Only Approved → Completed is allowed."
+            )
+
+        # Update the class status
+        updated_offering = self.offering_service.set_status(class_id, "Completed")
+
+        # Update enrollments
+        self.enrollment_service.set_enrollments_completed(class_id)
+
+        return updated_offering
 
 def timeslot_overlaps(start1, end1, start2, end2):
     return start1 < end2 and start2 < end1
