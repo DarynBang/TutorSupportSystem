@@ -28,15 +28,12 @@ The project is structured as:
 - Access assigned tutors
 - Receive updates on class status
 
-🏢 For Coordinators
+## 🏢 For Coordinators
+- Manage class assignments
+- Approve/Reject tutor reports
+- Complete classes and update records
 
-Manage class assignments
-
-Approve/Reject tutor reports
-
-Complete classes and update records
-
-📂 Project Structure
+## 📂 Project Structure
 /backend
     ├── app/
     ├── routers/
@@ -50,19 +47,19 @@ Complete classes and update records
     ├── pages/
     └── main.jsx
 
-🛠️ Installation & Setup
+## 🛠️ Installation & Setup
 
 Follow the steps below to run the system locally.
 
-1️⃣ Clone the Repository
-git clone https://github.com/your-username/tutor-class-support-system.git
-cd tutor-class-support-system
+## 1️⃣ Clone the Repository
+git clone https://github.com/DarynBang/TutorSupportSystem.git
+cd TutorSupportSystem
 
-2️⃣ Backend Setup (FastAPI)
+## 2️⃣ Backend Setup (FastAPI)
 📁 Navigate to the backend directory
 cd backend
 
-▶️ Create & activate virtual environment (recommended)
+## ▶️ Create & activate virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate   # Mac/Linux
 venv\Scripts\activate      # Windows
@@ -75,12 +72,10 @@ uvicorn main:app --reload
 
 
 The backend will start at:
-
 http://localhost:8000
 
 
 Interactive API docs:
-
 http://localhost:8000/docs
 
 3️⃣ Frontend Setup (Vite + React)
@@ -95,38 +90,23 @@ npm run dev
 
 
 This starts the Vite development server at:
-
 http://localhost:5173
 
-🔧 Environment Variables
-
+## 🔧 Environment Variables
 Create a .env file in:
 
 /backend for Python environment variables
-
 /frontend for Vite API URLs
 
 Typical for frontend:
-
 VITE_API_URL=http://localhost:8000
 
-🧪 Testing (Optional)
-
-Backend tests:
-
-pytest
-
-
-Frontend tests:
-
-npm run test
-
-📜 License
+## 📜 License
 
 This project is licensed under the MIT License.
 Feel free to modify and reuse the code for educational or organizational purposes.
 
-🤝 Contributing
+## 🤝 Contributing
 
 Pull requests are welcome!
 If you want new features or see bugs, feel free to open an issue.
